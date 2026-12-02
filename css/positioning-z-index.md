@@ -133,4 +133,208 @@ The `top: 0` value tells the element where to stick.
 
 ## 8. top, right, bottom & left
 
-These properties control the offset
+These properties control the offset of positioned elements.
+
+```css
+.box {
+    position: relative;
+    top: 10px;
+    right: 15px;
+}
+```
+
+- `top`: offset from the top
+- `right`: offset from the right
+- `bottom`: offset from the bottom
+- `left`: offset from the left
+
+These offsets work with positioned elements, not ordinary static elements.
+
+## 9. Understanding z-index
+
+`z-index` controls the stacking order of overlapping elements.
+
+An element with a higher stacking level can appear in front of an element with a lower stacking level, provided they are compared within the same stacking context.
+
+```html
+<div class="box box-one">Box One</div>
+<div class="box box-two">Box Two</div>
+```
+
+```css
+.box {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+}
+
+.box-one {
+    background-color: red;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+}
+
+.box-two {
+    background-color: blue;
+    top: 70px;
+    left: 70px;
+    z-index: 2;
+}
+```
+
+The blue box appears in front because its `z-index` is higher within the same stacking context.
+
+## 10. What is a Stacking Context?
+
+A stacking context is a group of elements that are stacked independently from elements outside that context.
+
+Some common ways to create a stacking context include:
+
+- The root HTML element.
+- A positioned element with a `z-index` other than `auto`.
+- An element with `position: fixed` or `position: sticky`.
+- An element with `opacity` less than `1`.
+- An element with `transform` other than `none`.
+- An element with certain other properties, such as `filter`, `isolation: isolate`, or `will-change`.
+
+### Important Example
+
+```html
+<div class="parent">
+    <div class="child">Child</div>
+</div>
+
+<div class="other">Other</div>
+```
+
+```css
+.parent {
+    position: relative;
+    z-index: 1;
+}
+
+.child {
+    position: absolute;
+    z-index: 999;
+}
+
+.other {
+    position: relative;
+    z-index: 2;
+}
+```
+
+Even though the child has `z-index: 999`, it cannot appear above `.other` because its parent stacking context has a lower stacking level.
+
+**Remember:** A very high `z-index` cannot escape its parent's stacking context.
+
+## 11. Common Positioning Uses
+
+| Requirement | Suitable Position |
+|---|---|
+| Normal content | static |
+| Slightly move an element | relative |
+| Place an icon inside a parent | absolute |
+| Keep a button in the viewport | fixed |
+| Keep a heading visible while scrolling | sticky |
+| Control overlapping elements | z-index |
+
+## 12. Complete Example
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Positioning</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 60px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background-color: black;
+            color: white;
+            z-index: 10;
+        }
+
+        .container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 50px;
+            background-color: lightblue;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px;
+            background-color: red;
+            color: white;
+        }
+
+        .sticky-title {
+            position: sticky;
+            top: 60px;
+            padding: 10px;
+            background-color: lightgreen;
+        }
+
+        .content {
+            height: 1000px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        My Website
+    </nav>
+
+    <div class="container">
+        Parent Container
+
+        <div class="badge">
+            New
+        </div>
+    </div>
+
+    <h2 class="sticky-title">
+        Sticky Heading
+    </h2>
+
+    <div class="content">
+        Scroll the page to understand positioning.
+    </div>
+
+</body>
+</html>
+```
+
+## 13. Key Points to Remember
+
+1. `static` is the default position.
+2. `relative` moves an element without removing its original space.
+3. `absolute` removes an element from normal document flow.
+4. An absolute element uses its nearest suitable positioned ancestor as its reference.
+5. `fixed` generally stays in the same viewport position during scrolling.
+6. `sticky` sticks after reaching its specified scroll offset.
+7. `z-index` controls stacking order within stacking contexts.
+8. A child cannot escape its parent's stacking context just by using a larger `z-index`.
+9. `top`, `right`, `bottom`, and `left` do not affect static elements.
+
+**Lesson completed: CSS Positioning, z-index & Stacking Context.**
